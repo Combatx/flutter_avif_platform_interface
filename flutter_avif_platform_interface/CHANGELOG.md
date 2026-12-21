@@ -1,3 +1,8 @@
+## 3.1.1 (fork)
+
+* Regenerate the protobuf models with protoc_plugin 25.1.0 for package:protobuf ^6.1.0 (the wire format is unchanged)
+* Require Dart >=3.7.0 / Flutter >=3.29.0 (needed by package:protobuf 6.1.0)
+
 ## 3.1.0
 
 * Update android binaries to support 16KB page size

@@ -2,6 +2,45 @@
 
 A flutter plugin to view and encode avif images.
 
+> **This is a fork of [yekeskin/flutter_avif](https://github.com/yekeskin/flutter_avif).**
+> All credit for the plugin, its native bindings and its API goes to the original
+> author, Yunus Emre Keskin ([@yekeskin](https://github.com/yekeskin)), and to the
+> contributors of the original repository. This fork only carries the compatibility
+> changes listed below and stays under the same [MIT License](LICENSE).
+> For the original package, issues and new features, please use the
+> [original repository](https://github.com/yekeskin/flutter_avif) and
+> [pub.dev](https://pub.dev/packages/flutter_avif).
+
+## Changes in this fork
+
+Based on upstream release 3.1.0:
+
+- **protobuf 6 compatibility.** The Dart message classes in
+  `flutter_avif_platform_interface/lib/models` are regenerated with
+  `protoc_plugin` 25.1.0 from the unchanged `protobuf/*.proto` files, so the
+  plugin resolves together with packages that require `package:protobuf` ^6
+  (the upstream code requires ^3 and does not compile against 6). The wire
+  format is unchanged, so the native libraries are used as they are.
+
+No native code (Rust, libavif, dav1d, rav1e) is modified.
+
+## Using this fork
+
+Depend on `flutter_avif` from pub.dev as usual, and override the packages
+changed here with a git dependency pinned to a commit of this fork:
+
+```yaml
+dependencies:
+  flutter_avif: 3.1.0
+
+dependency_overrides:
+  flutter_avif_platform_interface:
+    git:
+      url: https://github.com/Combatx/flutter_avif_platform_interface.git
+      path: flutter_avif_platform_interface
+      ref: <commit>
+```
+
 ## Installation
 
 To add the flutter_avif to your Flutter application follow the [installation instructions](https://pub.dev/packages/flutter_avif/install) on pub.dev.
@@ -96,3 +135,8 @@ AvifAnimation(
     },
 ),
 ```
+
+## Credits
+
+- Original plugin: [flutter_avif](https://github.com/yekeskin/flutter_avif) by Yunus Emre Keskin and contributors, MIT License.
+- Third-party components bundled by the original plugin are listed in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) (libavif, dav1d, rav1e and others, under their own licenses).

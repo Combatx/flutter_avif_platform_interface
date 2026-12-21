@@ -1,3 +1,9 @@
+## 3.1.1 (fork)
+
+* Add Swift Package Manager support (CocoaPods keeps working with the same sources)
+* Replace the Objective-C plugin class with a Swift class of the same name
+* Keep the Rust FFI symbols in release builds: they are looked up with DynamicLibrary.executable() and were dead-stripped before
+
 ## 3.1.0
 
 * Update android binaries to support 16KB page size

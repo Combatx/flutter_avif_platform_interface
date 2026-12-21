@@ -1,3 +1,7 @@
+## 3.1.1 (fork)
+
+* Remove the duplicate Kotlin FlutterAvifPlugin: the Java class of the same name is kept. Builds where the Kotlin plugin compiles src/main/kotlin failed with "Redeclaration"
+
 ## 3.1.0
 
 * Update android binaries to support 16KB page size
