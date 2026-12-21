@@ -59,6 +59,15 @@ void main() {
     expect(EncodeRequest(width: 1, speed: -1).writeToBuffer(), [0x08, 0x01, 0x18, 0x01]);
     // Frame{data: [9] (field 1 bytes), width: 2 (field 3 varint)}
     expect(Frame(data: [9], width: 2).writeToBuffer(), [0x0A, 0x01, 0x09, 0x18, 0x02]);
+    // EncodeRequest.image_list (field 10, length-delimited) with one EncodeFrame
+    // {data: [1] (field 1), duration_in_timescale: 5 (field 2)}.
+    expect(
+        EncodeRequest(imageList: [
+          EncodeFrame(data: [1], durationInTimescale: 5)
+        ]).writeToBuffer(),
+        [0x52, 0x05, 0x0A, 0x01, 0x01, 0x10, 0x05]);
+    // EncodeRequest.exif_data (field 11, bytes).
+    expect(EncodeRequest(exifData: [1]).writeToBuffer(), [0x5A, 0x01, 0x01]);
     // AvifInfo bytes as produced by the native decoder: width 2, height 3, image_count 4.
     final info = AvifInfo.fromBuffer([0x08, 0x02, 0x10, 0x03, 0x18, 0x04]);
     expect([info.width, info.height, info.imageCount], [2, 3, 4]);

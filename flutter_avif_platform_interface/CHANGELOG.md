@@ -2,6 +2,7 @@
 
 * Regenerate the protobuf models with protoc_plugin 25.1.0 for package:protobuf ^6.1.0 (the wire format is unchanged)
 * Require Dart >=3.7.0 / Flutter >=3.29.0 (needed by package:protobuf 6.1.0)
+* Intentional break for consumers that pin package:protobuf 3.x or use an older toolchain: stay on upstream 3.1.0 in that case. This fork is meant to be used through dependency_overrides
 
 ## 3.1.0
 
