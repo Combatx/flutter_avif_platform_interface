@@ -24,6 +24,26 @@ Based on upstream release 3.1.0:
 
 No native code (Rust, libavif, dav1d, rav1e) is modified.
 
+- **Swift Package Manager (iOS).** `flutter_avif_ios` has a
+  `ios/flutter_avif_ios/Package.swift` next to the podspec. CocoaPods keeps
+  working with the same sources. The prebuilt `FlutterAvif.xcframework.zip` is
+  the unchanged upstream 3.1.0 file (same SHA-256), used as a binary target.
+- **Release builds keep the native symbols (iOS).** The Rust functions are
+  looked up with `DynamicLibrary.executable()`; a `used` table in the C target
+  stops the linker from dead-stripping them.
+- **Android build fix.** The duplicate Kotlin `FlutterAvifPlugin` is removed
+  (the Java class of the same name is kept).
+
+### Updating the iOS binary
+
+`Package.swift` downloads the zip from a pinned commit of this repository and
+checks its SHA-256, while the podspec uses the zip in the package directory.
+After rebuilding the native library (`rust/makefile` writes a new
+`flutter_avif_ios/ios/FlutterAvif.xcframework.zip`), commit the zip first, then
+update the `url` (to that commit) and the `checksum`
+(`shasum -a 256 FlutterAvif.xcframework.zip`) in `Package.swift` in a second
+commit, otherwise Swift Package Manager and CocoaPods use different binaries.
+
 ## Using this fork
 
 Depend on `flutter_avif` from pub.dev as usual, and override the packages
@@ -38,7 +58,17 @@ dependency_overrides:
     git:
       url: https://github.com/Combatx/flutter_avif_platform_interface.git
       path: flutter_avif_platform_interface
-      ref: <commit>
+      ref: <commit or tag>
+  flutter_avif_ios:
+    git:
+      url: https://github.com/Combatx/flutter_avif_platform_interface.git
+      path: flutter_avif_ios
+      ref: <commit or tag>
+  flutter_avif_android:
+    git:
+      url: https://github.com/Combatx/flutter_avif_platform_interface.git
+      path: flutter_avif_android
+      ref: <commit or tag>
 ```
 
 ## Installation

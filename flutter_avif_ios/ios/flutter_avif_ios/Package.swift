@@ -40,6 +40,8 @@ let package = Package(
         // can be reproduced from either repository:
         //   shasum -a 256 FlutterAvif.xcframework.zip
         // The podspec (CocoaPods) unzips the same file from the package directory.
+        // After a native rebuild (rust/makefile), update url and checksum here:
+        // see "Updating the iOS binary" in the repository README.
         .binaryTarget(
             name: "FlutterAvif",
             url: "https://raw.githubusercontent.com/Combatx/flutter_avif_platform_interface/513c918e4f881a1c08600149a56ac2e604863f79/flutter_avif_ios/ios/FlutterAvif.xcframework.zip",
