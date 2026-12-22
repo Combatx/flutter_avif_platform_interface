@@ -21,6 +21,11 @@ int64_t get_next_frame(int64_t port, const unsigned char *ptr, uintptr_t len);
 
 int64_t encode_avif(int64_t port, const unsigned char *ptr, uintptr_t len);
 
+// Rust (allo-isolate): receives Dart_PostCObject so native threads can send
+// results back to Dart ports. Looked up by FlutterAvifImpl's constructor at
+// plugin registration; without it the plugin never initializes.
+void store_dart_post_cobject(void *post_c_object);
+
 static int64_t dummy_method_to_enforce_bundling(void)
 {
   int64_t dummy_var = 0;

@@ -1,3 +1,7 @@
+## 3.1.2 (fork)
+
+* Keep `store_dart_post_cobject` in the app binary too: the Dart side looks it up when the plugin registers, and without it `FlutterAvifPlatform.api` was never set on iOS (every encode/decode failed with LateInitializationError)
+
 ## 3.1.1 (fork)
 
 * Add Swift Package Manager support (CocoaPods keeps working with the same sources)

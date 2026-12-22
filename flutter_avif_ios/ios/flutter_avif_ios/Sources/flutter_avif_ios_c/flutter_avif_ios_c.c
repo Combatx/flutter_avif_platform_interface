@@ -16,4 +16,7 @@ __attribute__((used)) const void *const flutter_avif_keep_symbols[] = {
     (const void *)dispose_decoder,
     (const void *)get_next_frame,
     (const void *)encode_avif,
+    // Looked up eagerly when the plugin registers (FlutterAvifImpl); if the
+    // linker drops it, FlutterAvifPlatform.api is never set on iOS.
+    (const void *)store_dart_post_cobject,
 };
