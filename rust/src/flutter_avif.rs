@@ -157,6 +157,13 @@ pub extern "C" fn get_next_frame(port: i64, ptr: *const c_uchar, len: usize) -> 
     return port;
 }
 
+/// Log2 of the tile rows and columns, giving at least one tile per thread
+/// (1 → 1, 2 → 2, 3–4 → 4, 5 and up → 8).
+fn tiles_log2(threads: i32) -> (i32, i32) {
+    let total = (threads.clamp(1, 8) as u32).next_power_of_two().trailing_zeros() as i32;
+    ((total + 1) / 2, total / 2)
+}
+
 #[no_mangle]
 pub extern "C" fn encode_avif(port: i64, ptr: *const c_uchar, len: usize) -> i64 {
     let pb_bytes = unsafe { slice::from_raw_parts(ptr, len) };
@@ -167,6 +174,10 @@ pub extern "C" fn encode_avif(port: i64, ptr: *const c_uchar, len: usize) -> i64
         unsafe {
             let encoder = libavif_sys::avifEncoderCreate();
             (*encoder).maxThreads = input.max_threads;
+            // rav1e works per tile: without tiles, extra threads stay idle.
+            let (tile_rows, tile_cols) = tiles_log2(input.max_threads);
+            (*encoder).tileRowsLog2 = tile_rows;
+            (*encoder).tileColsLog2 = tile_cols;
             (*encoder).speed = input.speed;
             (*encoder).timescale = u64::from(input.timescale);
             (*encoder).minQuantizer = input.min_quantizer;
@@ -350,3 +361,16 @@ struct DecoderRef {
 
 unsafe impl Send for DecoderRef {}
 unsafe impl Sync for DecoderRef {}
+
+#[cfg(test)]
+mod tests {
+    use super::tiles_log2;
+
+    #[test]
+    fn tiles_cover_threads() {
+        for (threads, tiles) in [(-1, 1), (1, 1), (2, 2), (3, 4), (4, 4), (6, 8), (8, 8), (64, 8)] {
+            let (rows, cols) = tiles_log2(threads);
+            assert_eq!(1 << (rows + cols), tiles, "{threads} threads");
+        }
+    }
+}

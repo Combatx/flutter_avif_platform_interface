@@ -22,7 +22,13 @@ Based on upstream release 3.1.0:
   (the upstream code requires ^3 and does not compile against 6). The wire
   format is unchanged, so the native libraries are used as they are.
 
-No native code (Rust, libavif, dav1d, rav1e) is modified.
+libavif, dav1d and rav1e are not modified. The Rust bindings changed only for
+the Android encoder (next item).
+
+- **Multi-core encoding (Android).** rav1e was built without its `threading`
+  feature and the image was a single tile, so `maxThreads` had no effect. Both
+  are fixed for `arm64-v8a` and `armeabi-v7a`; other binaries are unchanged.
+  Rebuild with `rust/build_android.sh`.
 
 - **Swift Package Manager (iOS).** `flutter_avif_ios` has a
   `ios/flutter_avif_ios/Package.swift` next to the podspec. CocoaPods keeps

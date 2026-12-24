@@ -1,3 +1,7 @@
+## 3.1.2 (fork)
+
+* Encode on several cores: rav1e is built with "threading" and the image is split into tiles to match maxThreads (arm64-v8a, armeabi-v7a)
+
 ## 3.1.1 (fork)
 
 * Remove the duplicate Kotlin FlutterAvifPlugin: the Java class of the same name is kept. Builds where the Kotlin plugin compiles src/main/kotlin failed with "Redeclaration"
