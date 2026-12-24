@@ -32,20 +32,16 @@ let package = Package(
             dependencies: ["FlutterAvif"],
             publicHeadersPath: "include"
         ),
-        // Prebuilt static library (libavif + dav1d + rav1e, Rust bindings), unchanged
-        // from upstream: the zip is flutter_avif_ios/ios/FlutterAvif.xcframework.zip
-        // at commit 513c918 ("release 3.1.0"), which this fork shares with
-        // https://github.com/yekeskin/flutter_avif. The same file at the same commit
-        // in the upstream repository has the same SHA-256, so the checksum below
-        // can be reproduced from either repository:
-        //   shasum -a 256 FlutterAvif.xcframework.zip
-        // The podspec (CocoaPods) unzips the same file from the package directory.
-        // After a native rebuild (rust/makefile), update url and checksum here:
+        // Prebuilt static library (libavif + dav1d + rav1e, Rust bindings): the zip is
+        // flutter_avif_ios/ios/FlutterAvif.xcframework.zip at the commit in the url.
+        // The device slice is built by rust/build_ios.sh, the simulator slice is the
+        // upstream 3.1.0 binary. The podspec (CocoaPods) unzips the same file from
+        // the package directory. After a rebuild, update url and checksum here:
         // see "Updating the iOS binary" in the repository README.
         .binaryTarget(
             name: "FlutterAvif",
-            url: "https://raw.githubusercontent.com/Combatx/flutter_avif_platform_interface/513c918e4f881a1c08600149a56ac2e604863f79/flutter_avif_ios/ios/FlutterAvif.xcframework.zip",
-            checksum: "777c0d4137bad8e8afba371238fe2a422d8bb7c041d72f4a5d196bc4cf763d4e"
+            url: "https://raw.githubusercontent.com/Combatx/flutter_avif_platform_interface/652a5a8f842fbe5b8db8c3b7f50023e4bbf56016/flutter_avif_ios/ios/FlutterAvif.xcframework.zip",
+            checksum: "c69ef71455ab300a146660fbceb4dca65f9790c8ccd4640266bdc94d871cd700"
         )
     ]
 )

@@ -1,3 +1,7 @@
+## 3.1.3 (fork)
+
+* Encode on several cores on devices: rav1e is built with threading and the image is split into tiles (`maxThreads`). The simulator binary is unchanged
+
 ## 3.1.2 (fork)
 
 * Keep `store_dart_post_cobject` in the app binary too: the Dart side looks it up when the plugin registers, and without it `FlutterAvifPlatform.api` was never set on iOS (every encode/decode failed with LateInitializationError)

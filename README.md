@@ -23,17 +23,18 @@ Based on upstream release 3.1.0:
   format is unchanged, so the native libraries are used as they are.
 
 libavif, dav1d and rav1e are not modified. The Rust bindings changed only for
-the Android encoder (next item).
+the encoder (next item).
 
-- **Multi-core encoding (Android).** rav1e was built without its `threading`
+- **Multi-core encoding (Android and iOS devices).** rav1e was built without its `threading`
   feature and the image was a single tile, so `maxThreads` had no effect. Both
-  are fixed for `arm64-v8a` and `armeabi-v7a`; other binaries are unchanged.
-  Rebuild with `rust/build_android.sh`.
+  are fixed for `arm64-v8a`, `armeabi-v7a` and iOS devices; other binaries,
+  including the iOS simulator, are unchanged. Rebuild with
+  `rust/build_android.sh` and `rust/build_ios.sh`.
 
 - **Swift Package Manager (iOS).** `flutter_avif_ios` has a
   `ios/flutter_avif_ios/Package.swift` next to the podspec. CocoaPods keeps
   working with the same sources. The prebuilt `FlutterAvif.xcframework.zip` is
-  the unchanged upstream 3.1.0 file (same SHA-256), used as a binary target.
+  used as a binary target.
 - **Release builds keep the native symbols (iOS).** The Rust functions are
   looked up with `DynamicLibrary.executable()`; a `used` table in the C target
   stops the linker from dead-stripping them.
@@ -44,7 +45,7 @@ the Android encoder (next item).
 
 `Package.swift` downloads the zip from a pinned commit of this repository and
 checks its SHA-256, while the podspec uses the zip in the package directory.
-After rebuilding the native library (`rust/makefile` writes a new
+After rebuilding the native library (`rust/build_ios.sh` writes a new
 `flutter_avif_ios/ios/FlutterAvif.xcframework.zip`), commit the zip first, then
 update the `url` (to that commit) and the `checksum`
 (`shasum -a 256 FlutterAvif.xcframework.zip`) in `Package.swift` in a second
